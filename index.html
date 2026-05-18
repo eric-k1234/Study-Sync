@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySync Process Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg2: #121a31;
+      --panel: rgba(255,255,255,0.08);
+      --panel-border: rgba(255,255,255,0.14);
+      --text: #eef2ff;
+      --muted: #b7c0e0;
+      --accent: #7dd3fc;
+      --accent2: #a78bfa;
+      --good: #86efac;
+      --shadow: 0 20px 60px rgba(0,0,0,0.28);
+      --radius: 22px;
+      --max: 1150px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(125,211,252,0.16), transparent 35%),
+        radial-gradient(circle at 100% 20%, rgba(167,139,250,0.14), transparent 30%),
+        linear-gradient(180deg, #08101f 0%, #0c1530 55%, #091222 100%);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .hero {
+      padding: 88px 0 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 0.88rem;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4.6rem);
+      line-height: 1.02;
+      margin: 16px 0 16px;
+      letter-spacing: -0.04em;
+    }
+    .sub {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .hero-card, .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+    .hero-card {
+      padding: 24px;
+    }
+    .hero-card h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat .num {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat .lab {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8, 13, 28, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+    }
+    .nav-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .links a {
+      text-decoration: none;
+    }
+    section {
+      padding: 34px 0;
+    }
+    .section-head {
+      margin-bottom: 22px;
+    }
+    .kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      margin: 0 0 8px;
+      letter-spacing: -0.03em;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card {
+      padding: 24px;
+    }
+    .metric {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      margin-bottom: 8px;
+    }
+    .progress {
+      height: 12px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .quote {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+    .quote::before {
+      content: "“";
+      color: var(--accent);
+      font-size: 1.6rem;
+      margin-right: 4px;
+    }
+    .tiny {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+    .step {
+      position: relative;
+      padding: 18px 18px 18px 22px;
+      border-left: 3px solid var(--accent);
+      background: rgba(255,255,255,0.05);
+      border-radius: 0 18px 18px 0;
+    }
+    .step h4 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .bar-chart {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 42px;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+    .bar {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .bar span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: linear-gradient(90deg, var(--accent), var(--good));
+      border-radius: inherit;
+    }
+    footer {
+      padding: 32px 0 60px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      background: rgba(125,211,252,0.12);
+      border: 1px solid rgba(125,211,252,0.22);
+      border-radius: 999px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">StudySync Process Site</div>
+      <div class="links">
+        <a href="#problem">Problem</a>
+        <a href="#research">Research</a>
+        <a href="#voices">Student Voice</a>
+        <a href="#build">Build Process</a>
+        <a href="#impact">Impact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">AP with WE Service • Process Documentation</div>
+        <h1>How we created <span style="color: var(--accent);">StudySync</span></h1>
+        <p class="sub">
+          This website documents the research, student feedback, design choices, and development process behind StudySync — an online platform built by Eric Kai and Sebi Scherumeasd to help students get fast, personalized academic support from their peers.
+        </p>
+        <div class="badge">Based on 72 student survey responses</div>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Project Snapshot</h3>
+        <p class="muted">StudySync was built because the data showed that students were not just occasionally confused — many were consistently struggling to complete work and understand concepts.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="num">75.0%</div>
+            <div class="lab">have struggled with completing assignments</div>
+          </div>
+          <div class="stat">
+            <div class="num">45.8%</div>
+            <div class="lab">are currently struggling due to concept difficulty</div>
+          </div>
+          <div class="stat">
+            <div class="num">5.2</div>
+            <div class="lab">average number of struggling peers each student knows</div>
+          </div>
+          <div class="stat">
+            <div class="num">5</div>
+            <div class="lab">median number of struggling peers reported</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="problem">
+      <div class="section-head">
+        <div class="kicker">The problem</div>
+        <h2>Students were struggling, often in silence</h2>
+        <p class="muted">The idea for StudySync came from a simple observation: many students were confused, overloaded, or hesitant to ask for help, which made homework and classwork much harder than it needed to be.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="metric">54/72</div>
+          <strong>Students said they have struggled with completing assignments.</strong>
+          <div class="progress"><span style="width:75.0%"></span></div>
+          <div class="tiny">75.0% of respondents</div>
+        </div>
+        <div class="card">
+          <div class="metric">33/72</div>
+          <strong>Students said they are currently struggling because they do not fully understand concepts.</strong>
+          <div class="progress"><span style="width:45.8%"></span></div>
+          <div class="tiny">45.8% of respondents</div>
+        </div>
+        <div class="card">
+          <div class="metric">5.2</div>
+          <strong>Average number of struggling classmates each respondent knows well.</strong>
+          <p class="tiny">This suggests the problem is highly visible across friend groups, not isolated to a small number of students.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="section-head">
+        <div class="kicker">Research findings</div>
+        <h2>What the survey revealed</h2>
+        <p class="muted">We used a Google Form to make sure the problem was real before building a solution. The responses confirmed that academic struggle is both common and socially visible.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">Key statistics</h3>
+          <ul class="muted">
+            <li><strong style="color:white;">75.0%</strong> of respondents said they have struggled to complete assignments.</li>
+            <li><strong style="color:white;">45.8%</strong> said they are currently struggling because of difficulty understanding concepts.</li>
+            <li><strong style="color:white;">5.2</strong> is the average number of struggling students each respondent knows well.</li>
+            <li><strong style="color:white;">5</strong> is the median number of struggling peers reported.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Peer visibility distribution</h3>
+          <p class="tiny">How many people respondents know well who struggle with schoolwork:</p>
+          <div class="bar-chart">
+
+            <div class="bar-row">
+              <div>1</div>
+              <div class="bar"><span style="width:70.0%"></span></div>
+              <div>7</div>
+            </div>
+
+            <div class="bar-row">
+              <div>2</div>
+              <div class="bar"><span style="width:70.0%"></span></div>
+              <div>7</div>
+            </div>
+
+            <div class="bar-row">
+              <div>3</div>
+              <div class="bar"><span style="width:100.0%"></span></div>
+              <div>10</div>
+            </div>
+
+            <div class="bar-row">
+              <div>4</div>
+              <div class="bar"><span style="width:100.0%"></span></div>
+              <div>10</div>
+            </div>
+
+            <div class="bar-row">
+              <div>5</div>
+              <div class="bar"><span style="width:90.0%"></span></div>
+              <div>9</div>
+            </div>
+
+            <div class="bar-row">
+              <div>6</div>
+              <div class="bar"><span style="width:40.0%"></span></div>
+              <div>4</div>
+            </div>
+
+            <div class="bar-row">
+              <div>7</div>
+              <div class="bar"><span style="width:60.0%"></span></div>
+              <div>6</div>
+            </div>
+
+            <div class="bar-row">
+              <div>8</div>
+              <div class="bar"><span style="width:80.0%"></span></div>
+              <div>8</div>
+            </div>
+
+            <div class="bar-row">
+              <div>9</div>
+              <div class="bar"><span style="width:10.0%"></span></div>
+              <div>1</div>
+            </div>
+
+            <div class="bar-row">
+              <div>10</div>
+              <div class="bar"><span style="width:100.0%"></span></div>
+              <div>10</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="voices">
+      <div class="section-head">
+        <div class="kicker">Student voice</div>
+        <h2>The comments shaped the final idea</h2>
+        <p class="muted">The open-response section of the survey helped us understand not just that students were struggling, but why they were struggling and what kind of help they actually wanted.</p>
+      </div>
+
+      <div class="grid-3">
+
+        <div class="card">
+          <p class="quote">It’s better to ask a question and find the answer was obvious than to not ask it and miss some question because of that.</p>
+          <div class="tiny">Direct student response from the survey</div>
+        </div>
+
+        <div class="card">
+          <p class="quote">It’s better to get help than to struggle alone.</p>
+          <div class="tiny">Direct student response from the survey</div>
+        </div>
+
+        <div class="card">
+          <p class="quote">Look into those solutions and those will help many students at Sycamore and beyond.</p>
+          <div class="tiny">Direct student response from the survey</div>
+        </div>
+
+        <div class="card">
+          <p class="quote">Most trackers are hard to use or cost money — the best one would be free to use as well as aesthetic and efficient.</p>
+          <div class="tiny">Direct student response from the survey</div>
+        </div>
+
+        <div class="card">
+          <p class="quote">To me, the struggle isn’t about learning the concept, it’s about the workload and difficulty of assignments.</p>
+          <div class="tiny">Direct student response from the survey</div>
+        </div>
+
+        <div class="card">
+          <p class="quote">Students know how to teach each other the best.</p>
+          <div class="tiny">Direct student response from the survey</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="kicker">From feedback to solution</div>
+        <h2>Patterns we found in the responses</h2>
+        <p class="muted">Many answers pointed toward the same few needs, which helped us define what StudySync should actually do.</p>
+      </div>
+
+      <div class="grid-2">
+
+        <div class="card">
+          <h3 style="margin-top:0;">Peer tutoring</h3>
+          <p class="muted">Students repeatedly suggested peer tutoring, study groups, and systems to connect classmates for help.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Better organization</h3>
+          <p class="muted">Students asked for a free, simple tracker or planner to make assignments easier to manage.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Accessible explanations</h3>
+          <p class="muted">Responses emphasized explanations that are clearer, more personalized, and easier to revisit.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Low-pressure support</h3>
+          <p class="muted">Several responses pointed out that asking teachers can feel intimidating, so student-to-student help matters.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="build">
+      <div class="section-head">
+        <div class="kicker">Build process</div>
+        <h2>How the project moved from idea to website</h2>
+        <p class="muted">Once the survey validated the need, we shifted into planning and building a platform that could make support faster, more approachable, and more student-centered.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="timeline">
+
+            <div class="step">
+              <h4>1. Identify the issue</h4>
+              <div class="tiny">We noticed classmates struggling to finish homework and understand lessons on their own.</div>
+            </div>
+
+            <div class="step">
+              <h4>2. Gather evidence</h4>
+              <div class="tiny">We used a Google Form to collect student responses and validate that the issue was real.</div>
+            </div>
+
+            <div class="step">
+              <h4>3. Analyze patterns</h4>
+              <div class="tiny">The data showed the problem was widespread, not just isolated to a few students.</div>
+            </div>
+
+            <div class="step">
+              <h4>4. Design a solution</h4>
+              <div class="tiny">We planned StudySync as a platform where students could quickly get help from peers.</div>
+            </div>
+
+            <div class="step">
+              <h4>5. Build the website</h4>
+              <div class="tiny">We developed the site structure, design, and interactive workflow for students seeking support.</div>
+            </div>
+
+            <div class="step">
+              <h4>6. Prepare to share</h4>
+              <div class="tiny">We created a video, documented our process, and packaged the project for presentation.</div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Technical implementation</h3>
+          <p class="muted">Our video and project materials describe the site as being built around a web interface with real-time support features and secure account handling.</p>
+          <ul class="muted">
+            <li><strong style="color:white;">Firebase</strong> for secure login and real-time data storage</li>
+            <li><strong style="color:white;">HTML/CSS</strong> for the website layout and visual design</li>
+            <li><strong style="color:white;">GitHub Pages</strong> for publishing and sharing the project online</li>
+            <li><strong style="color:white;">Peer-help workflow</strong> centered on posting questions, sharing notes, and giving explanations</li>
+          </ul>
+
+          <h3>Why this solution fit the data</h3>
+          <p class="muted">Students asked for help that was free, easy to access, and less intimidating than directly asking a teacher. That feedback directly influenced the focus on peer support, simplicity, and accessibility.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="section-head">
+        <div class="kicker">Impact</div>
+        <h2>Why StudySync matters</h2>
+        <p class="muted">StudySync is more than a class project. It is a response to a schoolwide need: helping students feel less alone when they are confused, behind, or overwhelmed.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin-top:0;">Access to help</h3>
+          <p class="muted">The platform lowers the barrier to getting help by making support easier to ask for and easier to give.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Student collaboration</h3>
+          <p class="muted">It turns schoolwork from an isolated struggle into a shared process where students can learn from each other.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Real evidence behind the idea</h3>
+          <p class="muted">Because the project was based on survey responses, the solution was shaped by actual student experience instead of guesswork.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="kicker">Team statement</div>
+        <h2>Our goal</h2>
+        <p class="muted">As stated in our video, our goal was to make learning feel connected again — so every student can find help quickly, and every student who understands can give back just as easily.</p>
+      </div>
+
+      <div class="card">
+        <p class="quote">When students support each other, everyone succeeds. That’s the heart of StudySync.</p>
+        <div class="tiny">Project message from the team presentation</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Created as a separate process/documentation website for the StudySync project by Eric Kai and Sebi Scherumeasd. Survey statistics on this page are based on the uploaded raw response file with {total} total responses.
+    </div>
+  </footer>
+</body>
+</html>
